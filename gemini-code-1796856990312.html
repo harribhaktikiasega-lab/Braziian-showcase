@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Englishes Showcase: Brazilian English</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <span class="badge">World Englishes Interactive Showcase</span>
+            <h1>Brazilian English (Brazinglish)</h1>
+            <p>Eksplorasi variasi kosakata, perbandingan fonologi, dan uji pelafalan interaktif.</p>
+            
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('explore')">📚 Kamus & Audio</button>
+                <button class="tab-btn" onclick="switchTab('speaking')">🎙️ Speaking Challenge</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- BAGIAN 1: KAMUS & PERBANDINGAN AUDIO -->
+        <section id="exploreSection">
+            <div class="controls">
+                <input type="text" id="searchInput" placeholder="Cari kosakata atau arti...">
+                <select id="categoryFilter">
+                    <option value="all">Semua Kategori</option>
+                    <option value="semantic-shift">Semantic Shift</option>
+                    <option value="phonological">Fitur Fonologis (Epenthesis)</option>
+                    <option value="false-friend">False Friends</option>
+                </select>
+            </div>
+            <div id="vocabGrid" class="vocab-grid"></div>
+        </section>
+
+        <!-- BAGIAN 2: UJIAN SPEAKING INTERAKTIF -->
+        <section id="speakingSection" class="hidden">
+            <div class="speaking-card">
+                <div class="progress-header">
+                    <span id="questionCounter">Kata 1 dari 6</span>
+                    <span id="scoreCounter">Skor: 0</span>
+                </div>
+
+                <div class="target-box">
+                    <span class="category-tag" id="spCategory">Category</span>
+                    <h2 id="spWord">Notebook</h2>
+                    <div class="phonetic-guide">
+                        <p><strong>Standard IPA:</strong> <span id="spPhoneticStd">/ˈnəʊt.bʊk/</span></p>
+                        <p><strong>Brazilian IPA:</strong> <span id="spPhoneticBraz">/no.tʃiˈbu.ki/</span></p>
+                        <p class="spelling-hint">Cara baca/eja: <strong id="spSpelling">NOH-chee-BOO-kee</strong></p>
+                    </div>
+                    <button class="listen-sample-btn" onclick="playSampleAudio()">
+                        🔊 Dengar Contoh Pelafalan
+                    </button>
+                </div>
+
+                <div class="mic-area">
+                    <button id="micBtn" class="mic-btn" onclick="toggleRecording()">
+                        🎙️ Tekan & Ucapkan Kata
+                    </button>
+                    <p id="micStatus" class="mic-status">Klik tombol mikrofon di atas lalu ucapkan kata dengan jelas.</p>
+                </div>
+
+                <div id="feedbackBox" class="feedback-box hidden">
+                    <p id="heardText"></p>
+                    <p id="feedbackMessage"></p>
+                </div>
+
+                <div class="speaking-nav">
+                    <button class="next-btn" onclick="nextSpeakingWord()">Lanjut ke Kata Berikutnya ➔</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>World Englishes Project &copy; 2026 | Powered by Web Speech & Audio API</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
